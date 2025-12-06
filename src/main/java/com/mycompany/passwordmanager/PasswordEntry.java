@@ -9,11 +9,15 @@ package com.mycompany.passwordmanager;
  * @author pc-le
  */
 public class PasswordEntry {
-    private String encryptedPassword;
-    private String iv;//for AES
-    PasswordEntry(String e,String i){
-        e=encryptedPassword;
-        i=iv;   
+    
+    private String encryptedPassword; // Base64
+    private String iv;                // Base64
+    private String salt;              // Base64
+
+    public PasswordEntry(String encryptedPassword, String iv, String salt) {
+        this.encryptedPassword = encryptedPassword;
+        this.iv = iv;
+        this.salt = salt;
     }
 
     public String getEncryptedPassword() {
@@ -24,6 +28,10 @@ public class PasswordEntry {
         return iv;
     }
 
+    public String getSalt() {
+        return salt;
+    }
+
     public void setEncryptedPassword(String encryptedPassword) {
         this.encryptedPassword = encryptedPassword;
     }
@@ -31,5 +39,10 @@ public class PasswordEntry {
     public void setIv(String iv) {
         this.iv = iv;
     }
-    
+
+    public void setSalt(String salt) {
+        this.salt = salt;
+    }
 }
+
+
